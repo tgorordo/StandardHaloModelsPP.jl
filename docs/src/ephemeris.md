@@ -1,4 +1,4 @@
-# Galactic & Solar Ephemerides - the Earth-Frame Distributions
+# Galactic & Solar Ephemerides - Earth-Frame Distributions
 
 ```@meta
 CurrentModule = StandardHaloModelsPP

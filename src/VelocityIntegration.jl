@@ -7,8 +7,7 @@ export velint
 """
     velint([m::HaloModel = SHM,] [t::TimeLike = T0,] kk; uncertainty = false, vmin = 0u"km/s", p = (), alg = HCubatureJL(), reltol = 1e-4, abstol = 0.0, kwargs...)
 
-Arbitrary convolution ``\\int_{v>v_\\text{min}} f_{\\chi,\\text{lab}}(\\mathbf{v})\\,
-k(\\mathbf{v},p)\\,d^3v`` of a kernel `kk(v, p)` (or `kk(v)`) with the lab-frame velocity distribution:
+Arbitrary convolution ``\\int_{v>v_\\text{min}} f_{\\chi,\\text{lab}}(\\mathbf{v})\\, k(\\mathbf{v},p)\\,d^3v`` of a kernel `kk(v, p)` (or `kk(v)`) with the lab-frame velocity distribution:
 `solve(HaloIntegralProblem(m, t, kk; ...), alg; ...).u`. See
 [`HaloIntegralProblem`](@ref) for the problem itself, e.g. to choose an algorithm, inspect
 the error estimate or sweep `t`.
@@ -65,8 +64,7 @@ export g
     g([m::HaloModel = SHM,] [t::TimeLike = T0,] vmin::Unitful.Velocity; uncertainty = false, analytic = true, alg = HCubatureJL(), reltol = 1e-4, abstol = 0, kwargs...)
     g(m::HaloModel, t::TimeLike; uncertainty = false, analytic = true, alg = HCubatureJL(), reltol = 1e-4, abstol = 0, kwargs...) -> vmin -> g(m, t, vmin)
 
-The mean reciprocal speed ``g(v_\\text{min}, t) = \\int_{v>v_\\text{min}}
-\\frac{f_{\\chi,\\text{lab}}(\\mathbf{v})}{v}\\,d^3v``.
+The mean reciprocal speed ``g(v_\\text{min}, t) = \\int_{v>v_\\text{min}} \\frac{f_{\\chi,\\text{lab}}(\\mathbf{v})}{v}\\,d^3v``.
 
 $(_ANALYTIC_DOC) $(_ABSTOL_DOC)
 
@@ -126,8 +124,7 @@ export h
     h([m::HaloModel = SHM,] [t::TimeLike = T0,] vmin::Unitful.Velocity; uncertainty = false, analytic = true, alg = HCubatureJL(), reltol = 1e-4, abstol = 0, kwargs...)
     h(m::HaloModel, t::TimeLike; uncertainty = false, analytic = true, alg = HCubatureJL(), reltol = 1e-4, abstol = 0, kwargs...) -> vmin -> h(m, t, vmin)
 
-The mean speed ``h(v_\\text{min}, t) = \\int_{v>v_\\text{min}} v\\,
-f_{\\chi,\\text{lab}}(\\mathbf{v})\\,d^3v``.
+The mean speed ``h(v_\\text{min}, t) = \\int_{v>v_\\text{min}} v\\, f_{\\chi,\\text{lab}}(\\mathbf{v})\\,d^3v``.
 
 $(_ANALYTIC_DOC) $(_ABSTOL_DOC)
 

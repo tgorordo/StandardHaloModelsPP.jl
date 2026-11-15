@@ -11,8 +11,8 @@ using LinearAlgebra, Integrals, StaticArrays
 Find the radial speed range with nonzero support from the halo.
 
 `V` Earth galactic velocity,
-`n` lab-frame DM velocity unit vector, 
-`Q = vₑ² - |V|²`, 
+`n` lab-frame DM velocity unit vector,
+`Q = vₑ² - |V|²`,
 `vmin` the kinematic lower cutoff.
 
 Returns (`lo`, `Δ`), lower bound and width of the range of speeds with support along `n`.
@@ -165,11 +165,11 @@ export HaloIntegralSolution
 
 The result of `solve`-ing a [`HaloIntegralProblem`](@ref).
 
-- `u`: the integral, with units.
-- `resid`: the solver's error estimate, in the same units, or `nothing` if the algorithm
-  does not provide one.
-- `retcode`: the SciML return code; checked by `SciMLBase.successful_retcode(sol)`.
-- `sol`: the underlying (unit-free) Integrals.jl solution.
+  - `u`: the integral, with units.
+  - `resid`: the solver's error estimate, in the same units, or `nothing` if the algorithm
+    does not provide one.
+  - `retcode`: the SciML return code; checked by `SciMLBase.successful_retcode(sol)`.
+  - `sol`: the underlying (unit-free) Integrals.jl solution.
 """
 struct HaloIntegralSolution{T,R,C,S}
     u::T
@@ -209,7 +209,7 @@ using LinearAlgebra: norm
 using Integrals: HCubatureJL
 using Dates: DateTime, Day
 
-prob = HaloIntegralProblem(SHM, v -> 1 / norm(v); vmin = 300u"km/s")
+prob = HaloIntegralProblem(SHM, v -> 1 / norm(v); vmin = 300u\"km/s\")
 sol = solve(prob)
 sol = solve(prob, HCubatureJL(); reltol = 1e-6, maxiters = 10^6)
 sol.u                                     # integral solution with units
@@ -218,21 +218,18 @@ remake(prob; t = T0 + Day(90))            # integral at another time
 
 ## Measures
 
-- `measure = :velocity`: ``\\int_{v>v_\\text{min}} f_{\\chi,\\text{lab}}(\\mathbf{v})\\,
-  k(\\mathbf{v}, p)\\,d^3v``, with `kk(v::AbstractVector, p)`. Keywords: `vmin`, `p`. The
-  problem is 3D over rescaled spherical coordinates ``(s, w, \\alpha) \\in [0,1] \\times
-  [0,1] \\times [0,2\\pi]``, polar about the Earth's velocity, spanning exactly the
-  distribution's support above ``v_\\text{min}``: the escape-speed boundary is the domain
-  boundary, and near ``v_\\text{max}`` the domain shrinks onto the small cap of directions
-  that still reach it; default algorithm `HCubatureJL()`, `reltol = 1e-4`, `abstol = 0`. See [`velint`](@ref).
+  - `measure = :velocity`: ``\\int_{v>v_\\text{min}} f_{\\chi,\\text{lab}}(\\mathbf{v})\\, k(\\mathbf{v}, p)\\,d^3v``, with `kk(v::AbstractVector, p)`. Keywords: `vmin`, `p`. The
+    problem is 3D over rescaled spherical coordinates ``(s, w, \\alpha) \\in [0,1] \\times [0,1] \\times [0,2\\pi]``, polar about the Earth's velocity, spanning exactly the
+    distribution's support above ``v_\\text{min}``: the escape-speed boundary is the domain
+    boundary, and near ``v_\\text{max}`` the domain shrinks onto the small cap of directions
+    that still reach it; default algorithm `HCubatureJL()`, `reltol = 1e-4`, `abstol = 0`. See [`velint`](@ref).
 
-- `measure = :speed`: ``\\int_{v_\\text{min}}^{v_\\text{max}} k(v, p)\\,
-  f_{\\chi,\\text{lab}}^{\\text{speed}}(v)\\,dv``, with `kk(v::Unitful.Velocity, p)`.
-  Keywords: `vmin`, `vmax` (default ``v_\\text{esc} + V_E``), `p`, `analytic`, and the
-  inner angular quadrature's `inneralg`, `innerreltol` (`1e-7`), `innerabstol` (`0`).
-  The problem is 1D over ``v``; the inner integral, [`fχspeed`](@ref), is fixed at
-  construction, and is analytic when ``\\eta = 0`` and ``V_E < v_\\text{esc}``. Default
-  algorithm `QuadGKJL()`, `reltol = 1e-6`, `abstol = 0`. See [`speedint`](@ref).
+  - `measure = :speed`: ``\\int_{v_\\text{min}}^{v_\\text{max}} k(v, p)\\, f_{\\chi,\\text{lab}}^{\\text{speed}}(v)\\,dv``, with `kk(v::Unitful.Velocity, p)`.
+    Keywords: `vmin`, `vmax` (default ``v_\\text{esc} + V_E``), `p`, `analytic`, and the
+    inner angular quadrature's `inneralg`, `innerreltol` (`1e-7`), `innerabstol` (`0`).
+    The problem is 1D over ``v``; the inner integral, [`fχspeed`](@ref), is fixed at
+    construction, and is analytic when ``\\eta = 0`` and ``V_E < v_\\text{esc}``. Default
+    algorithm `QuadGKJL()`, `reltol = 1e-6`, `abstol = 0`. See [`speedint`](@ref).
 
 ## Solving
 
@@ -250,7 +247,7 @@ returns an `EnsembleSolution` of [`HaloIntegralSolution`](@ref)s, and runs on th
 `EnsembleThreads()` (start Julia with `-t auto`):
 
 ```julia
-ts = [DateTime(2020, 1, 1) + Day(d) for d in 0:364]
+ts = [DateTime(2020, 1, 1) + Day(d) for d = 0:364]
 ens = EnsembleProblem(prob; prob_func = (p, ctx) -> remake(p; t = ts[ctx.sim_id]))
 sols = solve(ens, nothing, EnsembleThreads(); trajectories = length(ts))
 ```

@@ -76,6 +76,7 @@ export fχplanar
     fχplanar([m::HaloModel = SHM,] [t::TimeLike = T0,] vr::Unitful.Velocity, vθ::Unitful.Velocity; uncertainty = false, alg = QuadGKJL(), reltol = 1e-6, abstol = 0, kwargs...)
 
 The galactic-planar velocity distribution, marginalized over ``v_z \\sim v_\\phi``:
+
 ```math
 f_{\\chi,\\text{lab}}^{\\text{planar}}(v_r, v_\\theta) = \\int f_{\\chi,\\text{lab}}(\\mathbf{v})\\, dv_z
 ```
@@ -236,9 +237,11 @@ end
     fχspeed([m::HaloModel = SHM,] [t::TimeLike = T0,] v::Unitful.Velocity; uncertainty = false, analytic = true, alg = HCubatureJL(), reltol = 1e-4, abstol = 0, kwargs...)
 
 Marginalized speed distribution, integrated over solid angle:
+
 ```math
 f_{\\chi,\\text{lab}}^{\\text{speed}}(v) = v^2\\int f_{\\chi,\\text{lab}}(\\mathbf{v})\\, d\\Omega
 ```
+
 normalized so ``\\int f\\,dv = 1``.
 
 $(_ANALYTIC_DOC) $(_ABSTOL_DOC)

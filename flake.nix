@@ -1,5 +1,5 @@
 {
-  description = "StandardHaloModelsPP.jl development and documentation environment";
+  description = "StandardHaloModelsPP.jl";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

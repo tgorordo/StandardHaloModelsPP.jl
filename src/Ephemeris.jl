@@ -12,7 +12,7 @@ using LinearAlgebra, NaturallyUnitful, UnitfulAstro, Dates, StaticArrays
 
 export d0
 """
-Distance of the sun from the Galactic Center (Sgr. A*). 
+Distance of the sun from the Galactic Center (Sgr. A*).
 
 Value: ``d_0 =`` $(d0).
 
@@ -25,7 +25,7 @@ const d0 = measurement(8.275, 0.034)u"kpc"
 
 export θ0
 """
-Azimuthal angle of the solar system in Galactocentric Spherical Coordinates. 
+Azimuthal angle of the solar system in Galactocentric Spherical Coordinates.
 
 Value: ``\\theta_0 =`` $(θ0)
 
@@ -35,7 +35,7 @@ const θ0 = 0.0
 
 export z0
 """
-Normal distance of the sun above the Galactic Plane. 
+Normal distance of the sun above the Galactic Plane.
 
 Value: ``z_0 =`` $(z0)
 
@@ -46,7 +46,7 @@ const z0 = measurement(25.0, 5.0)u"pc"
 
 export η0
 """
-Altitude (angle) of the sun above the Galactic Plane. 
+Altitude (angle) of the sun above the Galactic Plane.
 
 Value: ``\\eta_0 = \\sin^{-1}{z_0 / d_0} =`` $(η0) (radians)
 """
@@ -62,9 +62,9 @@ const ϕ0 = π/2 - η0
 
 export R0
 """
-Radial (in-galactic-plane/cylindrical) distance of the sun from the Galactic Center (Sgr. A*). 
+Radial (in-galactic-plane/cylindrical) distance of the sun from the Galactic Center (Sgr. A*).
 
-Value: ``R_0 = d_0 \\cos{\\eta_0} =`` $(R0) 
+Value: ``R_0 = d_0 \\cos{\\eta_0} =`` $(R0)
 """
 const R0 = d0 * cos(η0)
 
@@ -78,9 +78,10 @@ Value: $(VLSR)
 [D. Baxter and others, Eur. Phys. J. C 81, 907 (2021); Sec. 3.1.5](@cite Baxter:2021pqo).
 
 !!! note
+
     A [`HaloModel`](@ref) carries its own LSR speed `m.VLSR`, which by default is its
     circular speed `v₀`. The model-aware [`vE(m, t)`](@ref vE) and every lab-frame distribution
-    and integral use that parameter when a model is available, not this constant. 
+    and integral use that parameter when a model is available, not this constant.
     It equals this one for [`SHM`](@ref) and
     [`SHMerr`](@ref), but is 233 km/s for [`SHMpp`](@ref) and 220 km/s for
     [`SHMlegacy`](@ref), as in their defining papers.
@@ -93,7 +94,7 @@ const VLSR = measurement(238.0, 1.5)u"km/s"
 export vLSR
 """
 Circular velocity (vector) of the Local Standard of Rest (LSR) in galactic rectangular coordinates.
- 
+
 Value: ``v_\\text{LSR} = (v_x, v_y, v_z) =`` ($(vLSR[1]), $(vLSR[2]), $(vLSR[3]))
 """
 const vLSR = SA[0.0u"km/s", VLSR, 0.0u"km/s"]
@@ -131,17 +132,25 @@ const VSUN = norm(vSUN)
 
 ## Ephemeris of the Earth about the Sun ============================================
 
-"Angular frequency of the Earth's Solar orbit (rad/yr). Value: $(ωES)"
+"""
+Angular frequency of the Earth's Solar orbit (rad/yr). Value: $(ωES)
+"""
 const ωES = 2π / 1u"yr"
 
 export J2000
-"The J2000.0 epoch, 2000-01-01 12:00 (TT, taken as UTC at this precision). Value: $(J2000)"
+"""
+The J2000.0 epoch, 2000-01-01 12:00 (TT, taken as UTC at this precision). Value: $(J2000)
+"""
 const J2000 = DateTime(2000, 1, 1, 12)
 
-"March 20th, 2020 Equinox `DateTime`. Value: $(Teq)"
+"""
+March 20th, 2020 Equinox `DateTime`. Value: $(Teq)
+"""
 const Teq = DateTime(2020, 3, 20, 3, 50)
 
-"Julian centuries from [`J2000`](@ref) to `t`: the epoch of date ``T`` of [McCabe_2014; Eq. (15)](@cite)."
+"""
+Julian centuries from [`J2000`](@ref) to `t`: the epoch of date ``T`` of [McCabe_2014; Eq. (15)](@cite).
+"""
 function _jcenturies(t::DateTime)
     # n / 36525, with n the days since J2000.0: `Dates.value` of a `DateTime` difference is 
     # in milliseconds (86_400_000 per day), and a Julian century is 36525 days.
@@ -158,7 +167,8 @@ Sun → Earth direction at the June solstice), in galactic coordinates.
 
 Value: $(ϵ1)
 """
-const ϵ1 = SA[0.993821, 0.110992, 0.000352] + SA[0.001316, -0.011851, 0.021267] * _jcenturies(Teq)
+const ϵ1 =
+    SA[0.993821, 0.110992, 0.000352] + SA[0.001316, -0.011851, 0.021267] * _jcenturies(Teq)
 
 """
 Earth → Sun direction at the March equinox [`Teq`](@ref) (equivalently the direction of
@@ -169,7 +179,10 @@ the Earth's velocity at the June solstice), in galactic coordinates.
 
 Value: $(ϵ2)
 """
-const ϵ2 = -(SA[0.054876, -0.494109, 0.867666] + SA[-0.024232, -0.002689, 1.546e-6] * _jcenturies(Teq))
+const ϵ2 = -(
+    SA[0.054876, -0.494109, 0.867666] +
+    SA[-0.024232, -0.002689, 1.546e-6] * _jcenturies(Teq)
+)
 
 _hat(v) = v / norm(v) # unit vector
 
@@ -185,7 +198,9 @@ a model's LSR speed. For the provided preset models the alignment stays within a
 """
 const T0 = Teq + round(Day, atan(_hat(vSUN) ⋅ _hat(ϵ2), _hat(vSUN) ⋅ _hat(ϵ1)) / ωES)
 
-"Radius of Earth's orbit. Value: $(RES)"
+"""
+Radius of Earth's orbit. Value: $(RES)
+"""
 const RES = 149.598e6u"km"
 
 """
@@ -266,7 +281,7 @@ end
 
 """
 Time after [`T0`](@ref) at which [`VE`](@ref) rises through its annual mean
-[`VEavg`](@ref), so `VE(Tavg) ≈ VEavg`. About March 1st. 
+[`VEavg`](@ref), so `VE(Tavg) ≈ VEavg`. About March 1st.
 
 `VE` also falls through its mean roughly half a year later, around September 1st.
 
@@ -294,7 +309,9 @@ isexact(::Type{<:HaloModel{Tρ,Tv,Tβ}}) where {Tρ,Tv,Tβ} =
     !(_ismeas(Tρ) || _ismeas(Tv) || _ismeas(Tβ))
 isexact(m::HaloModel) = isexact(typeof(m))
 
-"Central-value solar peculiar velocity, for exact-model evaluation. See `isexact`."
+"""
+Central-value solar peculiar velocity, for exact-model evaluation. See `isexact`.
+"""
 const vPECc = value.(vPEC)
 
 """

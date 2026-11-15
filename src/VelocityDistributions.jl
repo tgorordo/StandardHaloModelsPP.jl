@@ -92,11 +92,9 @@ end
 
 Galactic-frame Maxwellian component of ``f_\\chi``.
 
-``f_R(\\mathbf{v}) = \\frac{1}{(2\\pi\\sigma_v^2)^{3/2}N_{R,\\text{esc}}}
-    \\exp\\left(-\\frac{|\\mathbf{v}|^2}{2\\sigma_v^2}\\right)\\Theta(v_\\text{esc} - |\\mathbf{v}|)``
+``f_R(\\mathbf{v}) = \\frac{1}{(2\\pi\\sigma_v^2)^{3/2}N_{R,\\text{esc}}} \\exp\\left(-\\frac{|\\mathbf{v}|^2}{2\\sigma_v^2}\\right)\\Theta(v_\\text{esc} - |\\mathbf{v}|)``
 
-``N_{R,\\text{esc}} = \\text{erf}\\left(\\frac{v_\\text{esc}}{\\sqrt{2}\\sigma_v}\\right) 
-    - \\sqrt{\\frac{2}{\\pi}}\\frac{v_\\text{esc}}{\\sigma_v}\\exp\\left(-\\frac{v_\\text{esc}^2}{2\\sigma_v^2}\\right)``
+``N_{R,\\text{esc}} = \\text{erf}\\left(\\frac{v_\\text{esc}}{\\sqrt{2}\\sigma_v}\\right) - \\sqrt{\\frac{2}{\\pi}}\\frac{v_\\text{esc}}{\\sigma_v}\\exp\\left(-\\frac{v_\\text{esc}^2}{2\\sigma_v^2}\\right)``
 
 with ``\\sigma_v = v_0/\\sqrt{2}``. Isotropic, so `v` may be given as a scalar speed.
 
@@ -136,12 +134,9 @@ end
 
 Galactic-frame anisotropic (Gaia sausage) component of ``f_\\chi``.
 
-``f_S(\\mathbf{v}) = \\frac{1}{(2\\pi)^{3/2}\\sigma_r\\sigma_\\theta^2 N_{S,\\text{esc}}}
-    \\exp\\left(-\\frac{v_r^2}{2\\sigma_r^2} - \\frac{v_\\theta^2}{2\\sigma_\\theta^2} - \\frac{v_\\phi^2}{2\\sigma_\\phi^2}\\right)
-    \\Theta(v_\\text{esc} - |\\mathbf{v}|)``
+``f_S(\\mathbf{v}) = \\frac{1}{(2\\pi)^{3/2}\\sigma_r\\sigma_\\theta^2 N_{S,\\text{esc}}} \\exp\\left(-\\frac{v_r^2}{2\\sigma_r^2} - \\frac{v_\\theta^2}{2\\sigma_\\theta^2} - \\frac{v_\\phi^2}{2\\sigma_\\phi^2}\\right) \\Theta(v_\\text{esc} - |\\mathbf{v}|)``
 
-``N_{S,\\text{esc}} = \\text{erf}\\left(\\frac{v_\\text{esc}}{\\sqrt{2}\\sigma_r}\\right) - \\sqrt{\\frac{1-\\beta}{\\beta}}
-\\exp\\left(-\\frac{v_\\text{esc}^2}{2\\sigma_\\theta^2}\\right)\\text{erfi}\\left(\\frac{v_\\text{esc}}{\\sqrt{2}\\sigma_r}\\sqrt{\\frac{\\beta}{1-\\beta}}\\right)``
+``N_{S,\\text{esc}} = \\text{erf}\\left(\\frac{v_\\text{esc}}{\\sqrt{2}\\sigma_r}\\right) - \\sqrt{\\frac{1-\\beta}{\\beta}} \\exp\\left(-\\frac{v_\\text{esc}^2}{2\\sigma_\\theta^2}\\right)\\text{erfi}\\left(\\frac{v_\\text{esc}}{\\sqrt{2}\\sigma_r}\\sqrt{\\frac{\\beta}{1-\\beta}}\\right)``
 
 Anisotropic, so `v` must be a vector; `v[1]` is the radial (sausage) axis ``v_r``.
 

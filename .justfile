@@ -6,11 +6,11 @@ default:
 format:
   julia --color=yes --project=test -e 'using JuliaFormatter; format(["src", "test"])'
 
-test:
-  julia --color=yes --project -e "using Pkg; Pkg.test()"
-
 aqua:
   julia --color=yes --project=test test/runaqua.jl
+
+test: aqua
+  julia --color=yes --project -e "using Pkg; Pkg.test()"
 
 bench:
   julia --color=yes -t auto --project=test -e 'include("test/runbench.jl"); runbench()'

@@ -1,9 +1,7 @@
 using SpecialFunctions
 
-# Closed form for an SHM-like isotropic (i.e. η = 0 -- no sausage) model
+# Closed form for isotropic spherical halo models (i.e. η = 0 -- no sausage)
 # based on exposition in DelNobile:2021wmp (see Documenter references)
-
-# Dimensionless speeds throughout, in units of v₀: z = v/v₀, zE = V_E/v₀, zesc = vₑ/v₀.
 
 # Normalization of the truncated Maxwellian (NResc in prepare).
 function _NescSHM(m::HaloModel)
@@ -12,7 +10,7 @@ function _NescSHM(m::HaloModel)
     return erf(z) - (2 / sqrt(π)) * z * exp(-z^2)
 end
 
-# frozen constants
+# frozen coeffs struct
 struct _SHMConsts{V,Z,E,N}
     v0::V   # v₀
     zesc::Z # vₑ/v₀
@@ -28,7 +26,7 @@ function _analyticconsts(m::HaloModel, t, analytic::Bool)
     return value(c.zE) < value(c.zesc) ? c : nothing
 end
 
-# The lab-frame speed distribution (fχspeed).
+# lab-frame speed distribution (fχspeed).
 _fχspeedSHM(m::HaloModel, t::TimeLike, v::Unitful.Velocity) =
     _fχspeedSHM(_SHMConsts(m, t), v)
 function _fχspeedSHM(c::_SHMConsts, v::Unitful.Velocity)
@@ -39,7 +37,7 @@ function _fχspeedSHM(c::_SHMConsts, v::Unitful.Velocity)
     return z * (exp(-xm^2) - exp(-xp^2)) / (sqrt(π) * v0 * zE * Nesc)
 end
 
-# The mean reciprocal speed g(vmin).
+# mean reciprocal speed g(vmin).
 _gSHM(m::HaloModel, t::TimeLike, vmin::Unitful.Velocity) = _gSHM(_SHMConsts(m, t), vmin)
 function _gSHM(c::_SHMConsts, vmin::Unitful.Velocity)
     (; v0, zesc, zE, Nesc) = c
@@ -50,7 +48,7 @@ function _gSHM(c::_SHMConsts, vmin::Unitful.Velocity)
     return (erf(zps) - erf(zms) - esc) / (2 * Nesc * v0 * zE)
 end
 
-# The mean speed h(vmin).
+# mean speed h(vmin).
 _hSHM(m::HaloModel, t::TimeLike, vmin::Unitful.Velocity) = _hSHM(_SHMConsts(m, t), vmin)
 function _hSHM(c::_SHMConsts, vmin::Unitful.Velocity)
     (; v0, zesc, zE, Nesc) = c

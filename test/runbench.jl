@@ -61,11 +61,11 @@ SUITE["sweep × 12"]["threads"] =
 Tune and run `SUITE`, and print allocation count, memory and minimum time per case,
 laid out like `Test`'s summary.
 
-- `save`: a file to save this run's minimum estimates to, to compare a later run against.
-- `compare`: a file saved by an earlier run. Adds each case's time relative to it, marked
-  `+` (regression) or `-` (improvement) when beyond BenchmarkTools' default 5% tolerance.
-- `tune`: tune the evaluations per sample first, which sub-microsecond cases need to be
-  timed accurately. Further `kwargs` (e.g. `seconds = 1` for a quick pass) go to `run`.
+  - `save`: a file to save this run's minimum estimates to, to compare a later run against.
+  - `compare`: a file saved by an earlier run. Adds each case's time relative to it, marked
+    `+` (regression) or `-` (improvement) when beyond BenchmarkTools' default 5% tolerance.
+  - `tune`: tune the evaluations per sample first, which sub-microsecond cases need to be
+    timed accurately. Further `kwargs` (e.g. `seconds = 1` for a quick pass) go to `run`.
 
 Start Julia with threads (`-t auto`, as `just bench` does) for threaded sweeps to
 correctly run in parallel.
